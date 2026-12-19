@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>بيت الجملة — أدوات منزلية ومستلزمات مطبخ بأسعار جملة</title>
+<meta name="description" content="منصة محلية تربط مصانع وتجار الجملة بتجار التجزئة في الأدوات المنزلية ومستلزمات المطبخ. بأسعار جملة، حدود طلب واضحة، وشحن من المورد.">
+<style>
+  :root{
+    --bg:#f7f4ee;
+    --card:#ffffff;
+    --ink:#1d2a24;
+    --muted:#5c6b63;
+    --accent:#0e6b5b;
+    --accent-2:#d8a24a;
+    --border:#e2ddd1;
+    --soft:#eef2ec;
+    --shadow:0 18px 45px rgba(29,42,36,.10);
+    --radius:20px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;
+    font-family:"Segoe UI", Tahoma, Arial, sans-serif;
+    background:var(--bg);
+    color:var(--ink);
+    line-height:1.7;
+  }
+  a{color:inherit;text-decoration:none}
+  img{max-width:100%}
+  .wrap{width:min(1120px,92vw);margin-inline:auto}
+  .eyebrow{
+    display:inline-block;
+    font-size:.82rem;
+    font-weight:700;
+    color:var(--accent);
+    background:rgba(14,107,91,.10);
+    border:1px solid rgba(14,107,91,.18);
+    padding:.35rem .7rem;
+    border-radius:999px;
+    margin-bottom:1rem;
+  }
+  h1{font-size:clamp(2rem,4.4vw,3.4rem);line-height:1.25;margin:0 0 1rem;letter-spacing:-.02em}
+  h2{font-size:clamp(1.5rem,3vw,2.2rem);line-height:1.35;margin:0 0 .6rem}
+  h3{font-size:1.15rem;margin:0 0 .4rem}
+  p{margin:0 0 1rem;color:var(--muted)}
+  .lead{font-size:1.08rem;max-width:62ch}
+  .muted{color:var(--muted)}
+  .small{font-size:.9rem}
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:.5rem;
+    border-radius:999px;padding:.85rem 1.35rem;
+    font-weight:700;border:1px solid transparent;cursor:pointer;
+    transition:transform .15s ease, box-shadow .15s ease, background .15s ease;
+    font-family:inherit;font-size:1rem;
+  }
+  .btn:hover{transform:translateY(-1px)}
+  .btn-primary{background:var(--accent);color:#fff;box-shadow:0 10px 22px rgba(14,107,91,.22)}
+  .btn-primary:hover{background:#0b5a4c}
+  .btn-gold{background:var(--accent-2);color:#2b2112}
+  .btn-ghost{background:transparent;color:var(--ink);border-color:var(--border)}
+  .btn-ghost:hover{background:#fff}
+  .header{
+    position:sticky;top:0;z-index:20;
+    background:rgba(247,244,238,.92);
+    backdrop-filter:blur(12px);
+    border-bottom:1px solid var(--border);
+  }
+  .header-inner{display:flex;align-items:center;justify-content:space-between;gap:1rem;min-height:74px}
+  .logo{display:flex;align-items:center;gap:.6rem;font-weight:800;font-size:1.15rem}
+  .logo-mark{
+    width:38px;height:38px;border-radius:12px;
+    background:linear-gradient(145deg,var(--accent),#0a4f43);
+    color:#fff;display:grid;place-items:center;font-weight:900;letter-spacing:-.05em;
+  }
+  nav{display:flex;align-items:center;gap:1.1rem;font-size:.95rem;font-weight:600}
+  nav a{color:var(--muted)}
+  nav a:hover{color:var(--ink)}
+  .header-cta{display:flex;align-items:center;gap:.6rem}
+  .hero{padding:clamp(2.4rem,6vw,5rem) 0 clamp(2rem,4vw,3.5rem)}
+  .hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:2.4rem;align-items:center}
+  .hero p.big{font-size:1.16rem;max-width:58ch}
+  .hero-actions{display:flex;flex-wrap:wrap;gap:.8rem;margin:1.6rem 0 1.2rem}
+  .hero-points{display:flex;flex-wrap:wrap;gap:.5rem 1.2rem;list-style:none;padding:0;margin:0;color:var(--muted);font-size:.95rem}
+  .hero-points li{display:flex;align-items:center;gap:.4rem}
+  .hero-points li::before{content:"✓";color:var(--accent);font-weight:900}
+  .hero-card{
+    background:var(--card);border:1px solid var(--border);border-radius:26px;
+    box-shadow:var(--shadow);padding:1.4rem;
+  }
+  .hero-card-top{display:flex;justify-content:space-between;align-items:center;gap:1rem;margin-bottom:1rem}
+  .pill{background:var(--soft);border:1px solid var(--border);border-radius:999px;padding:.35rem .7rem;font-size:.82rem;font-weight:700;color:var(--muted)}
+  .mini-list{display:grid;gap:.7rem}
+  .mini-item{display:flex;gap:.75rem;align-items:flex-start;padding:.8rem;border:1px solid var(--border);border-radius:14px;background:#fbfaf7}
+  .mini-icon{width:34px;height:34px;flex:0 0 34px;border-radius:10px;background:rgba(216,162,74,.18);display:grid;place-items:center;font-weight:900;color:#8a6420}
+  .mini-item strong{display:block;font-size:.95rem}
+  .mini-item span{font-size:.86rem;color:var(--muted)}
+  .section{padding:clamp(2.4rem,5vw,4.2rem) 0}
+  .section-head{max-width:720px;margin-bottom:1.8rem}
+  .grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}
+  .grid-2{display:grid;grid-template-columns:repeat(2,1fr);gap:1rem}
+  .card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:1.35rem;box-shadow:0 8px 24px rgba(29,42,36,.05)}
+  .card:hover{box-shadow:0 14px 34px rgba(29,42,36,.09)}
+  .card .num{
+    width:34px;height:34px;border-radius:10px;background:var(--accent);color:#fff;
+    display:grid;place-items:center;font-weight:900;margin-bottom:.8rem;
+  }
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}
+  .categories{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem}
+  .category{
+    background:var(--card);border:1px solid var(--border);border-radius:18px;padding:1.1rem;
+    transition:transform .15s ease, box-shadow .15s ease;
+  }
+  .category:hover{transform:translateY(-2px);box-shadow:0 12px 28px rgba(29,42,36,.08)}
+  .category .emoji{font-size:1.6rem;display:block;margin-bottom:.5rem}
+  .products{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem}
+  .product{background:var(--card);border:1px solid var(--border);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
+  .product-art{height:140px;background:linear-gradient(145deg,#e7eee8,#d8e2d7);position:relative}
+  .product-art::after{
+    content:"";position:absolute;inset:0;
+    background:repeating-linear-gradient(45deg,rgba(255,255,255,.25) 0 8px,transparent 8px 16px);
+  }
+  .product-badge{position:absolute;top:.7rem;inset-inline-start:.7rem;z-index:1;background:rgba(29,42,36,.82);color:#fff;font-size:.75rem;font-weight:700;padding:.25rem .55rem;border-radius:999px}
+  .product-body{padding:1rem;display:flex;flex-direction:column;gap:.4rem;flex:1}
+  .product-body h3{font-size:1rem;margin:0}
+  .price{font-weight:900;color:var(--accent)}
+  .price small{font-weight:600;color:var(--muted);font-size:.82rem}
+  .meta{font-size:.84rem;color:var(--muted)}
+  .product .btn{margin-top:.8rem;padding:.6rem .9rem;font-size:.9rem}
+  .split{display:grid;grid-template-columns:1fr 1fr;gap:1.2rem}
+  .split .card{padding:1.6rem}
+  .split h3{margin-bottom:.5rem}
+  .badge-row{display:flex;flex-wrap:wrap;gap:.5rem;margin:1rem 0 0}
+  .tag{font-size:.8rem;font-weight:700;background:var(--soft);border:1px solid var(--border);border-radius:999px;padding:.3rem .6rem;color:var(--muted)}
+  .cta-band{background:linear-gradient(135deg,#0e6b5b,#0a4f43);color:#fff;border-radius:26px;padding:2rem;display:grid;grid-template-columns:1.2fr .8fr;gap:1.5rem;align-items:center}
+  .cta-band h2{color:#fff;margin-bottom:.4rem}
+  .cta-band p{color:rgba(255,255,255,.82)}
+  .cta-band .btn-gold{white-space:nowrap}
+  footer{background:#18231e;color:rgba(255,255,255,.75);padding:2rem 0 1.4rem;margin-top:2rem}
+  .footer-grid{display:grid;grid-template-columns:1.4fr .6fr .6fr;gap:1.5rem}
+  footer h4{color:#fff;margin:0 0 .6rem;font-size:1rem}
+  footer a{color:rgba(255,255,255,.75)}
+  footer a:hover{color:#fff}
+  .footer-bottom{border-top:1px solid rgba(255,255,255,.14);margin-top:1.4rem;padding-top:1rem;display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;font-size:.85rem}
+  .prototype-note{
+    background:rgba(216,162,74,.16);border:1px solid rgba(216,162,74,.45);
+    color:#6b4a12;padding:.6rem .9rem;border-radius:12px;font-size:.88rem;margin:1rem 0 0;
+  }
+  @media (max-width:900px){
+    .hero-grid,.split,.cta-band{grid-template-columns:1fr}
+    .steps,.grid-3,.categories,.products{grid-template-columns:repeat(2,1fr)}
+    nav{display:none}
+    .footer-grid{grid-template-columns:1fr}
+  }
+  @media (max-width:560px){
+    .steps,.grid-3,.categories,.products{grid-template-columns:1fr}
+    .header-cta .btn{display:none}
+    .hero-actions .btn{width:100%}
+  }
+</style>
+</head>
+<body>
+
+<header class="header">
+  <div class="wrap header-inner">
+    <a class="logo" href="#top" aria-label="بيت الجملة">
+      <span class="logo-mark">بج</span>
+      <span>بيت الجملة <span class="muted small" style="font-weight:600">| Bait El Gomla</span></span>
+    </a>
+    <nav>
+      <a href="#how">كيف نعمل</a>
+      <a href="#categories">الصنوف</a>
+      <a href="#products">أصناف</a>
+      <a href="#partners">للتجار والمصانع</a>
+    </nav>
+    <div class="header-cta">
+      <a class="btn btn-primary" href="https://wa.me/20123456789?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%A7%D9%84%D8%B9%D9%83%D9%85%20%D8%A7%D9%86%D8%A7%D8%B1%D8%B3%20%D9%84%D8%B9%D8%B1%D8%B6%20%D8%A7%D9%84%D8%B9%D9%85%D8%A7%D8%B9">تكلّم علينا واتساب</a>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="eyebrow">أدوات منزلية ومستلزمات مطبخ — بيع بالجملة</span>
+        <h1>بضاعتك بأسعار الجملة، وطلبات أصغر من تجار التجزئة.</h1>
+        <p class="big">منصة محلية تجمع <strong>مصانع</strong> و<strong>تجار جملة</strong> في مكان واحد، وتوصل إلى محلات وباعة فيسبوك بكميات تناسبهم. المورد يشحن، والمنصة تحدد الشروط والثقة.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="https://wa.me/20123456789?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%A7%D9%84%D8%B9%D9%83%D9%85%20%D8%A7%D9%86%D8%A7%D8%B1%D8%B3%20%D9%85%D9%86%D8%B8%D9%85%20%D8%A7%D9%84%D9%85%D9%86%D8%B8%D9%81">أرسل كتالوجك/بضاعتك</a>
+          <a class="btn btn-ghost" href="#partners">أنا محل/تاجر تجزئة</a>
+        </div>
+        <ul class="hero-points">
+          <li>أسعار جملة وحد أدنى واضح</li>
+          <li>فصل بين المصنع وتاجر الجملة</li>
+          <li>شحن من المورد وتوصيل محلي</li>
+        </ul>
+        <p class="small" style="margin-top:1rem">نموذج توضيحي — الأسعار والأصناف معروض للتوضيح فقط.</p>
+      </div>
+      <aside class="hero-card" aria-label="معاينة الكتالوج">
+        <div class="hero-card-top">
+          <span class="pill">معاينة مباشرة</span>
+          <span class="pill">بأرقام توضيحية</span>
+        </div>
+        <div class="mini-list">
+          <div class="mini-item">
+            <div class="mini-icon">١</div>
+            <div><strong>علب حفظ بلاستيك</strong><span>دستة 12 · من 1,200 ج.م للدستة · شحن من التاجر</span></div>
+          </div>
+          <div class="mini-item">
+            <div class="mini-icon">٢</div>
+            <div><strong>أدوات تقديم ستانلس</strong><span>كرتونة 24 · من 4,800 ج.م للكرتونة · من المصنع</span></div>
+          </div>
+          <div class="mini-item">
+            <div class="mini-icon">٣</div>
+            <div><strong>أطقم مطبخ صغيرة</strong><span>دستة 6 · من 2,400 ج.م · حد أدنى بالقيمة</span></div>
+          </div>
+        </div>
+        <p class="small" style="margin:.9rem 0 0">هذا شكل الأسعار حسب الكمية: دستة/صندوق/كرتونة، ووسم واضح: تاجر جملة أو مصنع.</p>
+      </aside>
+    </div>
+  </section>
+
+  <section class="section" id="how">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">كيف نعمل</span>
+        <h2>طرفان يحتاجان بعضهما، والمنصة تربط بينهما بوضوح.</h2>
+        <p>المصنع يبيع كمية كبيرة بسعر أقل. تاجر الجملة يبيع أصغر بكميات أصغر. تاجر التجزئة يشتري ما يحتاجه. لا تخزون ولا أسطول في البداية — المورد هو من يشحن.</p>
+      </div>
+      <div class="steps">
+        <div class="card">
+          <div class="num">1</div>
+          <h3>التاجر/المصنع يرفع بضاعته</h3>
+          <p>صور، وصف، سعر جملة، حد أدنى للكمية/القيمة، ومن يشحن. ونراجع البيانات قبل العرض.</p>
+        </div>
+        <div class="card">
+          <div class="num">2</div>
+          <h3>المشتري يختار حسب حاجته</h3>
+          <p>يستكشف الأصناف، يرى الأسعار حسب الكمية، ويطلب دستة أو كمية أكبر. السعر يظهر بعد التسجيل/الموافقة.</p>
+        </div>
+        <div class="card">
+          <div class="num">3</div>
+          <h3>الطلب يصل للطرف المختص</h3>
+          <p>تأكيد، شحن، تتبع، وتسليم. المنصة تتابع والحالة واضحة، وتأخذ عمولة/اشتراكاً وفق الاتفاق.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="categories">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">صنوف</span>
+        <h2>ابدأ بالصنف الذي يطلبونه فعلاً</h2>
+        <p>أدوات منزلية/مطبخ صغيرة الحجم لتقليل تكلفة الشحن. الصنوف أدناه لتوضيح الهيكل، وليست قائمة منتجات نهائية.</p>
+      </div>
+      <div class="categories">
+        <a class="category" href="#products"><span class="emoji" aria-hidden="true">🧺</span><h3>علب حفظ</h3><p class="small">أطقم/قطع، بكميات صغيرة ومتوسطة</p></a>
+        <a class="category" href="#products"><span class="emoji" aria-hidden="true">🍽️</span><h3>أدوات تقديم</h3><p class="small">كرتون/دستة، شحن أخف</p></a>
+        <a class="category" href="#products"><span class="emoji" aria-hidden="true">🧴</span><h3>منظمات ومستلزمات</h3><p class="small">حوامل/صناديق/إكسسوارات</p></a>
+        <a class="category" href="#products"><span class="emoji" aria-hidden="true">🍽️</span><h3>أطقم مطبخ</h3><p class="small">أطقم صغيرة للجملة والتجزئة</p></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="products">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">أصناف معروضة للتوضيح</span>
+        <h2>أسعار جملة وأسعار صغيرة في نفس الصفحة</h2>
+        <p>كل صنف يوضح: الوحدة، الحد الأدنى، نوع البائع (مصنع/تاجر)، ومن يشحن. الأرقام توضيحية.</p>
+      </div>
+      <div class="products">
+        <article class="product">
+          <div class="product-art"><span class="product-badge">تاجر جملة</span></div>
+          <div class="product-body">
+            <h3>علب حفظ بلاستيك 1.5 لتر</h3>
+            <div class="meta">دستة 12 · أبيض/شفاف</div>
+            <div class="price">من 1,200 <small>ج.م للدستة</small></div>
+            <div class="meta">الحد الأدنى: دستة · شحن من التاجر</div>
+            <a class="btn btn-ghost" href="https://wa.me/20123456789?text=%D9%88%D8%A7%D8%AB%D8%B3%20%D8%B9%D9%84%D9%89%20%D8%B9%D9%84%D8%A8%20%D8%B9%D9%84%D8%A8%20%D8%B9%D9%84%D8%A8">اطلب كمية</a>
+          </div>
+        </article>
+        <article class="product">
+          <div class="product-art"><span class="product-badge">مصنع</span></div>
+          <div class="product-body">
+            <h3>أدوات تقديم ستانلس 24 قطعة</h3>
+            <div class="meta">كرتونة 24 · طبق/كوب/سفافات</div>
+            <div class="price">من 4,800 <small>ج.م للكرتونة</small></div>
+            <div class="meta">الحد الأدنى: كرتونة · شحن من المصنع</div>
+            <a class="btn btn-ghost" href="https://wa.me/20123456789?text=%D9%88%D8%A7%D8%AB%D8%B3%20%D9%84%D8%B9%D9%84%D8%A9%20%D8%A7%D9%84%D8%A7%D9%84%D9%85%D9%86%D8%B8%D9%81">اطلب كمية</a>
+          </div>
+        </article>
+        <article class="product">
+          <div class="product-art"><span class="product-badge">تاجر جملة</span></div>
+          <div class="product-body">
+            <h3>أطقم مطبخ صغيرة (6 قطع)</h3>
+            <div class="meta">دستة 6 · أدوات/علب/قواعد</div>
+            <div class="price">من 2,400 <small>ج.م للدستة</small></div>
+            <div class="meta">الحد الأدنى: دستة · شحن من التاجر</div>
+            <a class="btn btn-ghost" href="https://wa.me/20123456789?text=%D9%88%D8%A7%D8%AB%D8%B3%20%D9%84%D8%B9%D9%84%D9%89%20%D8%A7%D9%84%D8%B7%D9%85%D8%A9">اطلب كمية</a>
+          </div>
+        </article>
+        <article class="product">
+          <div class="product-art"><span class="product-badge">مصنع/تاجر</span></div>
+          <div class="product-body">
+            <h3>علب حفظ زجاجية 3 قطع</h3>
+            <div class="meta">طقم 3 · ألوان متعددة</div>
+            <div class="price">من 900 <small>ج.م للطقم</small></div>
+            <div class="meta">الحد الأدنى: طقم · شحن حسب المورد</div>
+            <a class="btn btn-ghost" href="https://wa.me/20123456789?text=%D9%88%D8%A7%D8%AB%D8%B3%20%D9%84%D8%B9%D9%84%D9%89%20%D8%B9%D9%84%D8%A8%20%D8%B9%D9%84%D8%A8">اطلب كمية</a>
+          </div>
+        </article>
+      </div>
+      <p class="prototype-note">هذه صفحة نموذجية (Prototype) لأغراض العرض والتجربة قبل الشراء/الإنتاج. لن تصدر طلبات حقيقية من هذه النسخة.</p>
+    </div>
+  </section>
+
+  <section class="section" id="partners">
+    <div class="wrap">
+      <div class="split">
+        <div class="card">
+          <span class="eyebrow">للتجار والمصانع</span>
+          <h3>ابنِ ممتلكاتك على منصة واضحة</h3>
+          <p>ارفع منتجاتك بصور/أسعار وحد أدنى، وسيبحث عنك تجار تجزئة يحتاجون كميات أصغر. إذا كنت مصنعاً، نصل بطلبات كميات كبيرة وRFQ؛ إذا كنت تاجراً، نصل بطلبات أصغر وأنواع أكثر.</p>
+          <ul class="badge-row">
+            <li class="tag">بدون رسوم في البداية</li>
+            <li class="tag">حد أدنى واضح</li>
+            <li class="tag">شحن من المورد</li>
+            <li class="tag">تحقق/ملف بائع</li>
+          </ul>
+          <p style="margin-top:1rem"><a class="btn btn-primary" href="https://wa.me/20123456789?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%A7%D9%84%D8%B9%D9%83%D9%85%20%D8%A7%D9%86%D8%A7%D8%B1%D8%B3%20%D8%A7%D9%84%D8%B9%D9%85%D8%A7%D8%B9%20%D8%A7%D9%84%D8%B7%D9%85%D8%B9">أرسل كتالوجك</a></p>
+        </div>
+        <div class="card">
+          <span class="eyebrow">لتجار التجزئة</span>
+          <h3>اجمع أصنافاً بكميات تناسب محلك</h3>
+          <p>سجّل، وارفض/موافقة، ثم تصفح الأسعار حسب الكمية. اطلب دستة أو كمية أكبر، واختر بين تاجر جملة ومصنع حسب الحاجة والسعر.</p>
+          <ul class="badge-row">
+            <li class="tag">أسعار بعد الموافقة</li>
+            <li class="tag">حد أدنى/قيمة</li>
+            <li class="tag">COD/دفع محلي حسب الجاهزية</li>
+            <li class="tag">واتساب مباشر</li>
+          </ul>
+          <p style="margin-top:1rem"><a class="btn btn-gold" href="https://wa.me/20123456789?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%A7%D9%84%D8%B9%D9%83%D9%85%20%D8%A7%D9%86%D8%A7%D8%B1%D8%B3%20%D8%A7%D9%84%D8%B7%D9%85%D8%B9%20%D8%A7%D9%84%D8%B7%D9%85%D8%B9">أنا محل/تاجر تجزئة</a></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="cta-band">
+        <div>
+          <h2>جاهز نبدأ ببطاقة صغيرة؟</h2>
+          <p>5–10 تجار جملة + 2–3 مصانع، وقائمة أولى من الأصناف. نختبر الطلب الحقيقي قبل بناء أي منصة معقدة.</p>
+        </div>
+        <a class="btn btn-gold" href="https://wa.me/20123456789?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%A7%D9%84%D8%B9%D9%83%D9%85%20%D9%84%D9%84%D8%B9%D8%A8%D8%A9%20%D8%A7%D9%84%D9%85%D9%86%D8%B7%D8%A9">ناقش الخطوة التالية</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <div class="logo" style="color:#fff;margin-bottom:.5rem"><span class="logo-mark" style="background:#d8a24a;color:#2b2112">بج</span><span>بيت الجملة</span></div>
+        <p class="small" style="color:rgba(255,255,255,.7)">منصة محلية لبيع الأدوات المنزلية ومستلزمات المطبخ بأسعار الجملة. النموذج قيد التجربة.</p>
+      </div>
+      <div>
+        <h4>العملاء</h4>
+        <p class="small"><a href="#how">كيف نعمل</a><br><a href="#products">الأصناف</a><br><a href="#partners">التعاون</a></p>
+      </div>
+      <div>
+        <h4>تواصل</h4>
+        <p class="small">واتساب: 01xxxxxxxxx<br>العنوان/البريد: [يُضاف]</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 بيت الجملة — نموذج توضيحي.</span>
+      <span>الشروط/الإرجاع: [يُضاف]</span>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
