@@ -3,59 +3,38 @@
 
   var grid = document.getElementById("product-grid");
 
-  var emojis = {
-    "علب حفظ": "🧺",
-    "أدوات تقديم": "🍽️",
-    "أطقم مطبخ": "🥘",
-    "أدوات مطبخ": "🍳",
-    "منظمات": "🗂️"
-  };
-
-  var palettes = {
-    "علب حفظ": ["#e6eee7", "#c9d9c6"],
-    "أدوات تقديم": ["#f6e8ce", "#e8cfa6"],
-    "أطقم مطبخ": ["#e3eee7", "#c3d7c9"],
-    "أدوات مطبخ": ["#f7e9d8", "#e7c9a7"],
-    "منظمات": ["#e8eef2", "#c9d8de"]
-  };
-
   function esc(value) {
     return String(value == null ? "" : value).replace(/[&<>"']/g, function (ch) {
       return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[ch];
     });
   }
 
-  function paletteFor(category) {
-    return palettes[category] || ["#e7eee8", "#d5dfd5"];
-  }
-
-  function emojiFor(category) {
-    return emojis[category] || "📦";
+  function pad(value) {
+    return String(value).padStart(2, "0");
   }
 
   function productCard(p, index) {
-    var tint = paletteFor(p.category);
+    var category = p.category || "أصناف";
+    var name = p.name || "صنف";
+    var unit = p.unit || "";
+    var details = p.details || "";
     var badge = p.badge || "مورّد/تاجر";
     var minQty = p.minQty || "يحدده المورّد";
     var shipping = p.shipping || "شحن حسب المورد";
     var status = p.status || "قيد الاعتماد";
+    var number = pad(index + 1);
 
     return (
       '<article class="product">' +
-        '<div class="product-visual" style="--tint1:' + esc(tint[0]) + ';--tint2:' + esc(tint[1]) + '">' +
-          '<span class="product-badge">' + esc(badge) + '</span>' +
-          '<span class="product-emoji" aria-hidden="true">' + esc(emojiFor(p.category)) + '</span>' +
+        '<div class="product-media">' +
+          '<span class="product-media-index">' + number + '</span>' +
+          '<span class="product-media-cat">' + esc(category) + '</span>' +
         '</div>' +
-        '<div class="product-body">' +
-          '<div class="product-kicker">' + esc(p.category) + '</div>' +
-          '<h3>' + esc(p.name) + '</h3>' +
-          '<p class="meta">' + esc(p.unit) + ' · ' + esc(p.details) + '</p>' +
-          '<div class="price-line">' +
-            '<span class="status-pill">' + esc(status) + '</span>' +
-            '<span class="meta">سعر الجملة: بعد التسجيل</span>' +
-          '</div>' +
-          '<p class="meta">الحد الأدنى: ' + esc(minQty) + ' · ' + esc(shipping) + '</p>' +
-          '<button type="button" class="btn btn-ghost btn-block js-ask" data-product="' + esc(p.name) + '">اطلب عرض</button>' +
+        '<div class="product-info">' +
+          '<h3>' + esc(name) + '</h3>' +
+          '<p class="product-meta">' + esc(unit) + ' · ' + esc(details) + '</p>' +
+          '<span class="product-status">' + esc(status) + ' · سعر الجملة بعد التسجيل</span>' +
+          '<button type="button" class="text-link js-ask" data-product="' + esc(name) + '" data-category="' + esc(category) + '">اطلب عرض</button>' +
         '</div>' +
       '</article>'
     );
@@ -103,7 +82,7 @@
       if (!form) return;
       var category = form.querySelector('[name="category"]');
       var message = form.querySelector('[name="message"]');
-      if (category) category.value = ask.getAttribute("data-product");
+      if (category) category.value = ask.getAttribute("data-category") || ask.getAttribute("data-product");
       if (message) {
         message.value = "أرسل معلومات عن: " + ask.getAttribute("data-product") + ". أحتاج السعر/الحد الأدنى/الشحن/الكمية.";
       }
