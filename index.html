@@ -272,48 +272,9 @@
         <h2>أسعار جملة وأسعار صغيرة في نفس الصفحة</h2>
         <p>كل صنف يوضح: الوحدة، الحد الأدنى، نوع البائع (مصنع/تاجر)، ومن يشحن. الأرقام توضيحية.</p>
       </div>
-      <div class="products">
-        <article class="product">
-          <div class="product-art"><span class="product-badge">تاجر جملة</span></div>
-          <div class="product-body">
-            <h3>علب حفظ بلاستيك 1.5 لتر</h3>
-            <div class="meta">دستة 12 · أبيض/شفاف</div>
-            <div class="price">من 1,200 <small>ج.م للدستة</small></div>
-            <div class="meta">الحد الأدنى: دستة · شحن من التاجر</div>
-            <a class="btn btn-ghost" href="https://wa.me/20123456789?text=%D9%88%D8%A7%D8%AB%D8%B3%20%D8%B9%D9%84%D9%89%20%D8%B9%D9%84%D8%A8%20%D8%B9%D9%84%D8%A8%20%D8%B9%D9%84%D8%A8">اطلب كمية</a>
-          </div>
-        </article>
-        <article class="product">
-          <div class="product-art"><span class="product-badge">مصنع</span></div>
-          <div class="product-body">
-            <h3>أدوات تقديم ستانلس 24 قطعة</h3>
-            <div class="meta">كرتونة 24 · طبق/كوب/سفافات</div>
-            <div class="price">من 4,800 <small>ج.م للكرتونة</small></div>
-            <div class="meta">الحد الأدنى: كرتونة · شحن من المصنع</div>
-            <a class="btn btn-ghost" href="https://wa.me/20123456789?text=%D9%88%D8%A7%D8%AB%D8%B3%20%D9%84%D8%B9%D9%84%D8%A9%20%D8%A7%D9%84%D8%A7%D9%84%D9%85%D9%86%D8%B8%D9%81">اطلب كمية</a>
-          </div>
-        </article>
-        <article class="product">
-          <div class="product-art"><span class="product-badge">تاجر جملة</span></div>
-          <div class="product-body">
-            <h3>أطقم مطبخ صغيرة (6 قطع)</h3>
-            <div class="meta">دستة 6 · أدوات/علب/قواعد</div>
-            <div class="price">من 2,400 <small>ج.م للدستة</small></div>
-            <div class="meta">الحد الأدنى: دستة · شحن من التاجر</div>
-            <a class="btn btn-ghost" href="https://wa.me/20123456789?text=%D9%88%D8%A7%D8%AB%D8%B3%20%D9%84%D8%B9%D9%84%D9%89%20%D8%A7%D9%84%D8%B7%D9%85%D8%A9">اطلب كمية</a>
-          </div>
-        </article>
-        <article class="product">
-          <div class="product-art"><span class="product-badge">مصنع/تاجر</span></div>
-          <div class="product-body">
-            <h3>علب حفظ زجاجية 3 قطع</h3>
-            <div class="meta">طقم 3 · ألوان متعددة</div>
-            <div class="price">من 900 <small>ج.م للطقم</small></div>
-            <div class="meta">الحد الأدنى: طقم · شحن حسب المورد</div>
-            <a class="btn btn-ghost" href="https://wa.me/20123456789?text=%D9%88%D8%A7%D8%AB%D8%B3%20%D9%84%D8%B9%D9%84%D9%89%20%D8%B9%D9%84%D8%A8%20%D8%B9%D9%84%D8%A8">اطلب كمية</a>
-          </div>
-        </article>
-      </div>
+      <div id="product-grid" class="products"></div>
+      <noscript><p class="prototype-note">اجتث JavaScript لعرض الأصناف. يمكنك التواصل على واتساب للحصول على القائمة.</p></noscript>
+      <p class="small">لإضافة/تعديل صنف: عدّل ملف products.json ثم أعد النشر. الأرقام توضيحية.</p>
       <p class="prototype-note">هذه صفحة نموذجية (Prototype) لأغراض العرض والتجربة قبل الشراء/الإنتاج. لن تصدر طلبات حقيقية من هذه النسخة.</p>
     </div>
   </section>
@@ -385,5 +346,28 @@
   </div>
 </footer>
 
+<script>
+fetch('products.json')
+  .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+  .then(function (data) {
+    var grid = document.getElementById('product-grid');
+    if (!grid) return;
+    grid.innerHTML = data.products.map(function (p) {
+      return '<article class="product">' +
+        '<div class="product-art"><span class="product-badge">' + p.badge + '</span></div>' +
+        '<div class="product-body">' +
+          '<h3>' + p.name + '</h3>' +
+          '<div class="meta">' + p.unit + ' · ' + p.details + '</div>' +
+          '<div class="price">من ' + p.price + ' <small>ج.م ' + p.unitPriceLabel + '</small></div>' +
+          '<div class="meta">الحد الأدنى: ' + p.minQty + ' · ' + p.shipping + '</div>' +
+          '<a class="btn btn-ghost" href="https://wa.me/20123456789?text=' + encodeURIComponent('السلام عليكم، أحتاج معلومات عن: ' + p.name) + '">اطلب كمية</a>' +
+        '</div>' +
+      '</article>';
+    }).join('');
+  })
+  .catch(function () {
+    document.getElementById('product-grid').innerHTML = '<p class="muted">تعذّر تحميل الأصناف. تواصل على واتساب.</p>';
+  });
+</script>
 </body>
 </html>
