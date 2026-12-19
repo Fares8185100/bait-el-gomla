@@ -5,30 +5,29 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>بيت الجملة — أدوات تقديم ومطبخ بأسعار جملة</title>
   <meta name="description" content="منصة محلية تربط مصانع وتجار الجملة بتجار التجزئة في أدوات التقديم والمطبخ. أسعار جملة وحد أدنى واضح، وشحن من المورد. نسخة تصميم/تجريبية.">
-  <meta name="theme-color" content="#0f6b57">
+  <meta name="theme-color" content="#000000">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
   <a class="skip-link" href="#main">تخطّ إلى المحتوى</a>
 
-  <header class="site-header">
-    <div class="container header-inner">
+  <header class="nav-wrap">
+    <div class="wrap nav-inner">
       <a class="brand" href="#top" aria-label="بيت الجملة">
-        <span class="brand-mark">بج</span>
-        <span>بيت الجملة<small>Bait El Gomla · أدوات تقديم/مطبخ</small></span>
+        بيت الجملة <span>Bait El Gomla</span>
       </a>
-      <nav class="nav" id="nav" aria-label="التنقل الرئيسي">
+      <nav class="nav-links" id="nav" aria-label="التنقل الرئيسي">
         <a href="#who">لمن</a>
         <a href="#how">كيف نعمل</a>
         <a href="#categories">الصنوف</a>
         <a href="#products">الأصناف</a>
         <a href="#request">ابدأ</a>
       </nav>
-      <div class="header-actions">
-        <a class="btn btn-primary btn-sm" href="#request">سجل كمورّد</a>
+      <div>
+        <a class="nav-cta" href="#request">سجل كمورّد</a>
         <button class="menu-toggle" type="button" aria-label="فتح القائمة" aria-expanded="false">☰</button>
       </div>
     </div>
@@ -36,177 +35,155 @@
 
   <main id="main">
     <section class="hero" id="top">
-      <div class="container hero-grid">
-        <div class="hero-copy">
-          <span class="eyebrow">أدوات تقديم ومطبخ · بيع بالجملة</span>
-          <h1>بضاعتك بأسعار الجملة... ولمشترينك بكمية تناسبه.</h1>
-          <p class="lead">نربط <strong>مصانع</strong> و<strong>تجار الجملة</strong> بتجار التجزئة أونلاين في مصر. المورد يحدد سعره وحد أدناه والشحن، والمنصة تربط الطلب وتوضح الشروط.</p>
-          <div class="hero-actions">
-            <a class="btn btn-primary" href="#request">أرسل كتالوجك/بضاعتك</a>
-            <a class="btn btn-ghost" href="#who">أنا تاجر تجزئة</a>
-          </div>
-          <ul class="hero-points">
-            <li>أسعار جملة وحد أدنى واضح</li>
-            <li>فصل بين المصنع وتاجر الجملة</li>
-            <li>شحن من المورد وتوصيل محلي</li>
-          </ul>
-          <p class="note" style="margin-top:1rem">نسخة تصميم/تجريبية — الأصناف/الأسعار قيد الاعتماد. لا طلبات أو دفع حقيقي في هذه النسخة.</p>
+      <div class="wrap hero-inner">
+        <p class="eyebrow">أدوات تقديم ومطبخ · بيع بالجملة</p>
+        <h1>بضاعتك بأسعار الجملة<br>ولمشترينك بكمية تناسبه.</h1>
+        <p class="hero-sub">نربط مصانع وتجار الجملة بتجار التجزئة أونلاين في مصر. المورد يحدد سعره وحد أدناه والشحن، والمنصة تربط الطلب وتوضح الشروط.</p>
+        <div class="hero-cta">
+          <a class="btn btn-blue" href="#request">أرسل كتالوجك/بضاعتك</a>
+          <a class="btn btn-light" href="#who">أنا تاجر تجزئة</a>
         </div>
-
-        <aside class="hero-visual" aria-label="معاينة الكتالوج">
-          <div class="visual-card">
-            <div class="visual-top">
-              <span class="pill">معاينة مباشرة</span>
-              <span class="pill">بلا أسعار توضيحية</span>
-            </div>
-            <div class="visual-row">
-              <div class="visual-icon" aria-hidden="true">🧺</div>
-              <div><strong>علب حفظ بلاستيك</strong><span>دستة 12 · تاجر جملة</span></div>
-              <span class="visual-status">قيد الاعتماد</span>
-            </div>
-            <div class="visual-row">
-              <div class="visual-icon" aria-hidden="true">🍽️</div>
-              <div><strong>أدوات تقديم ستانلس</strong><span>كرتونة 24 · مصنع</span></div>
-              <span class="visual-status">قيد الاعتماد</span>
-            </div>
-            <div class="visual-row">
-              <div class="visual-icon" aria-hidden="true">🥘</div>
-              <div><strong>أطقم مطبخ صغيرة</strong><span>دستة 6 · تاجر جملة</span></div>
-              <span class="visual-status">قيد الاعتماد</span>
-            </div>
-            <div class="visual-foot">كل صنف يوضح: الوحدة، نوع البائع (مصنع/تاجر)، ومن يشحن. الأسعار والكميات بعد الاعتماد.</div>
-          </div>
-          <div class="float-chip chip-a">لا مخزون</div>
-          <div class="float-chip chip-b">المورد يشحن</div>
-        </aside>
+        <p class="hero-note">نسخة تصميم/تجريبية — الأسعار/الكميات قيد الاعتماد. لا طلبات أو دفع حقيقي.</p>
       </div>
-    </section>
 
-    <section class="plan-strip" aria-label="خطة البداية">
-      <div class="container plan-grid">
-        <div class="plan-item">
-          <span class="plan-num">01</span>
-          <p><strong>5–8 مورّدين مستهدفين</strong><br>تجار جملة ومصانع في أدوات التقديم/المطبخ.</p>
-        </div>
-        <div class="plan-item">
-          <span class="plan-num">02</span>
-          <p><strong>5–10 أصناف لكل مورّد</strong><br>صور/وحدة/سعر/حد أدنى/شحن.</p>
-        </div>
-        <div class="plan-item">
-          <span class="plan-num">03</span>
-          <p><strong>بدون رسوم انضمام في البداية</strong><br>نبدأ بوساطة واتساب/طلب، ثم نحدد العمولة/الاشتراك.</p>
+      <div class="wrap">
+        <div class="hero-strip">
+          <div class="strip-grid">
+            <div class="strip-item">
+              <span class="strip-index">01</span>
+              <div><strong>مصانع</strong><p>كميات كبيرة بسعر أقل</p></div>
+            </div>
+            <div class="strip-item">
+              <span class="strip-index">02</span>
+              <div><strong>تجار جملة</strong><p>كميات أصغر وأنواع أكثر</p></div>
+            </div>
+            <div class="strip-item">
+              <span class="strip-index">03</span>
+              <div><strong>تجار تجزئة</strong><p>كمية تناسب المحل</p></div>
+            </div>
+          </div>
         </div>
       </div>
     </section>
 
-    <section class="section" id="who">
-      <div class="container">
+    <section class="section soft" id="who">
+      <div class="wrap">
         <div class="section-head">
-          <span class="eyebrow">لمن</span>
-          <h2>طرفان يحتاجان بعضهما، والمنصة تربط بينهما بوضوح.</h2>
+          <p class="kicker">لمن</p>
+          <h2>طرفان يحتاجان بعضهما.</h2>
           <p>المصنع يبيع كمية كبيرة بسعر أقل. تاجر الجملة يبيع أصغر بكميات أصغر. تاجر التجزئة يشتري ما يحتاجه. لا تخزون ولا أسطول في البداية — المورد هو من يشحن.</p>
         </div>
-        <div class="who-grid">
-          <article class="who-card">
-            <div class="who-icon" aria-hidden="true">🏭</div>
-            <span class="eyebrow">للمصانع وتجار الجملة</span>
+
+        <div class="split">
+          <div>
+            <p class="kicker">للمصانع/تجار الجملة</p>
             <h3>ارفع بضاعتك بأسعارك وحدك</h3>
             <p>أنت من يعرف التوفير/الكمية والشحن. ارفع 5–10 أصناف، وحدد سعر الجملة/الحد الأدنى/الشحن، ليجدها تجار التجزئة الذين يحتاجون كمية أصغر.</p>
-            <ul class="checklist">
+            <ul class="ticks">
               <li>صور/وصف/وحدة (دستة/طقم/كرتونة)</li>
               <li>سعر جملة “من” وحد أدنى للكمية/القيمة</li>
               <li>من يشحن/المنطقة/التكلفة/المدة</li>
               <li>وسم واضح: مصنع أو تاجر جملة</li>
               <li>تحقق بسيط/ملف بائع قبل العرض</li>
             </ul>
-            <button class="btn btn-primary js-fill" type="button" data-type="مورّد/تاجر جملة">أرسل كتالوجك</button>
-          </article>
+            <a class="text-link" href="#request">أرسل كتالوجك</a>
+          </div>
 
-          <article class="who-card buyer">
-            <div class="who-icon" aria-hidden="true">🛒</div>
-            <span class="eyebrow">لتجار التجزئة</span>
+          <div>
+            <p class="kicker">لتجار التجزئة</p>
             <h3>ابحث عن أصناف بكمية تناسب محلك</h3>
             <p>تصفح الصنوف/الأصناف، اطلب معلومات/سعر الجملة بعد التسجيل/الموافقة، واختر بين تاجر جملة ومصنع حسب الحاجة/السعر/الشحن.</p>
-            <ul class="checklist">
+            <ul class="ticks">
               <li>تصفح الأصناف/الصنوف/الكتالوجات</li>
               <li>سعر جملة بعد التسجيل/الموافقة</li>
               <li>حد أدنى/كمية تناسبك</li>
               <li>مقارنة بين تاجر جملة/مصنع</li>
               <li>طلب/استفسار عبر واتساب</li>
             </ul>
-            <button class="btn btn-gold js-fill" type="button" data-type="تاجر تجزئة">أبدأ بحثك</button>
-          </article>
+            <a class="text-link" href="#request">أبدأ بحثك</a>
+          </div>
         </div>
       </div>
     </section>
 
-    <section class="section" id="how">
-      <div class="container">
+    <section class="section dark" id="how">
+      <div class="wrap">
         <div class="section-head">
-          <span class="eyebrow">كيف نعمل</span>
-          <h2>من الرفع إلى الطلب/التسليم في أربع خطوات.</h2>
+          <p class="kicker">كيف نعمل</p>
+          <h2>من الرفع إلى التسليم.</h2>
           <p>نبدأ بسيط: بيانات، مراجعة، عرض، طلب. التفاصيل/الشروط تحددها كل صفقة مع الطرف/المورد.</p>
         </div>
-        <div class="steps">
-          <article class="step">
+
+        <ol class="steps">
+          <li class="step">
+            <span class="step-num">01</span>
             <h3>أرسل بياناتك</h3>
             <p>صور/كتالوج، وحدة، سعر جملة، حد أدنى، شحن/من يشحن. لا نحتاج كل الكتالوج في البداية.</p>
-          </article>
-          <article class="step">
+          </li>
+          <li class="step">
+            <span class="step-num">02</span>
             <h3>نراجع ونعرض</h3>
             <p>نتحقق من البيانات/الوسم/الشروط، ونعرض الصنف مع واضح: مصنع/تاجر، سعر/كمية/شحن.</p>
-          </article>
-          <article class="step">
+          </li>
+          <li class="step">
+            <span class="step-num">03</span>
             <h3>تصفح/اطلب</h3>
             <p>تاجر التجزئة يرى/يطلب بعد التسجيل/الموافقة. يمكنه طلب دستة/كمية أكبر أو RFQ للكميات الكبيرة.</p>
-          </article>
-          <article class="step">
+          </li>
+          <li class="step">
+            <span class="step-num">04</span>
             <h3>شحن/تسليم</h3>
             <p>المورد/التاجر يشحن/تسليم حسب الاتفاق. الحالة/الشحن/التسليم واضحان للطرفين قبل الطلب.</p>
-          </article>
-        </div>
+          </li>
+        </ol>
       </div>
     </section>
 
     <section class="section" id="categories">
-      <div class="container">
+      <div class="wrap">
         <div class="section-head">
-          <span class="eyebrow">الصنوف</span>
-          <h2>ابدأ بالصنف الذي يطلبه المشتري فعلاً</h2>
+          <p class="kicker">الصنوف</p>
+          <h2>ابدأ بالصنف الذي يطلبه المشتري فعلاً.</h2>
           <p>أدوات منزلية/مطبخ صغيرة الحجم لتقليل تكلفة الشحن. الصنوف أدناه لتوضيح الهيكل، وليست قائمة منتجات نهائية.</p>
         </div>
-        <div class="categories">
+
+        <div class="category-grid">
           <a class="category" href="#products">
-            <span class="emoji" aria-hidden="true">🧺</span>
+            <span class="category-index">01</span>
             <h3>علب حفظ</h3>
             <p>أطقم/قطع، أحجام صغيرة/متوسطة.</p>
+            <span class="category-link">تصفح</span>
           </a>
           <a class="category" href="#products">
-            <span class="emoji" aria-hidden="true">🍽️</span>
+            <span class="category-index">02</span>
             <h3>أدوات تقديم</h3>
             <p>كرات/سفافات/ملاعق، شحن أخف.</p>
+            <span class="category-link">تصفح</span>
           </a>
           <a class="category" href="#products">
-            <span class="emoji" aria-hidden="true">🥘</span>
+            <span class="category-index">03</span>
             <h3>أطقم مطبخ</h3>
             <p>أطقم صغيرة/متكاملة للجملة.</p>
+            <span class="category-link">تصفح</span>
           </a>
           <a class="category" href="#products">
-            <span class="emoji" aria-hidden="true">🗂️</span>
+            <span class="category-index">04</span>
             <h3>منظمات/مستلزمات</h3>
             <p>حوامل/صناديق/إكسسوارات.</p>
+            <span class="category-link">تصفح</span>
           </a>
         </div>
       </div>
     </section>
 
-    <section class="section" id="products">
-      <div class="container">
+    <section class="section soft" id="products">
+      <div class="wrap">
         <div class="section-head">
-          <span class="eyebrow">الأصناف</span>
-          <h2>أصناف قيد الاعتماد — الأسعار بعد التسجيل</h2>
+          <p class="kicker">الأصناف</p>
+          <h2>أصناف قيد الاعتماد.</h2>
           <p>كل صنف يوضح الوحدة/نوع البائع/الشحن. الأسعار والكميات تُضاف بعد الاعتماد. لا أرقام توضيحية تُظهر كأسعار فعلية.</p>
         </div>
+
         <div id="product-grid" class="product-grid" aria-live="polite"></div>
         <noscript>
           <p class="note">يتطلب JavaScript لعرض الأصناف. استخدم نموذج الطلب/التواصل أو أرسل كتالوجك.</p>
@@ -216,12 +193,12 @@
     </section>
 
     <section class="section" id="request">
-      <div class="container request-grid">
+      <div class="wrap request-grid">
         <div class="request-copy">
-          <span class="eyebrow">ابدأ هنا</span>
-          <h2>أرسل بياناتك/طلبك</h2>
+          <p class="kicker">ابدأ هنا</p>
+          <h2>أرسل بياناتك/طلبك.</h2>
           <p>مورّد/تاجر جملة: أرسل 5–10 أصناف/صور/أسعار/حد أدنى/شحن. متجر/تاجر تجزئة: أرسل الصنف/الكمية/المنطقة/الموعد.</p>
-          <ul class="checklist">
+          <ul class="ticks">
             <li>نراجع البيانات/الشروط ونعيد بردك</li>
             <li>نوضح الخطوة التالية قبل أي التزام</li>
             <li>لا دفعة/التزام في هذه المرحلة</li>
@@ -229,50 +206,49 @@
           <p class="note">هذا نموذج تجريبي لا يرسل بيانات إلى خادم؛ يجهّز رسالة لنسخها وإرسالها عبر واتساب/البريد.</p>
         </div>
 
-        <form id="request-form" class="form-card" novalidate>
-          <div class="form-grid">
-            <div class="field">
-              <label for="name">الاسم/اسم النشاط</label>
-              <input id="name" name="name" autocomplete="name" required>
-            </div>
-            <div class="field">
-              <label for="phone">رقم واتساب</label>
-              <input id="phone" name="phone" inputmode="tel" dir="ltr" placeholder="01xxxxxxxxx" required>
-            </div>
-            <div class="field">
-              <label for="type">النوع</label>
-              <select id="type" name="type" required>
-                <option value="">اختر</option>
-                <option value="مورّد/تاجر جملة">مورّد/تاجر جملة</option>
-                <option value="تاجر تجزئة">تاجر تجزئة</option>
-              </select>
-            </div>
-            <div class="field">
-              <label for="category">الصنف/المجال</label>
-              <input id="category" name="category" placeholder="مثال: علب حفظ/أدوات تقديم">
-            </div>
-            <div class="field full">
-              <label for="message">الرسالة</label>
-              <textarea id="message" name="message" rows="4" required placeholder="أرسل بياناتك/طلبك..."></textarea>
-            </div>
+        <form id="request-form" class="form" novalidate>
+          <div class="field">
+            <label for="name">الاسم/اسم النشاط</label>
+            <input id="name" name="name" autocomplete="name" required>
           </div>
-          <button class="btn btn-primary" type="submit">جهّز الرسالة</button>
+          <div class="field">
+            <label for="phone">رقم واتساب</label>
+            <input id="phone" name="phone" inputmode="tel" dir="ltr" placeholder="01xxxxxxxxx" required>
+          </div>
+          <div class="field">
+            <label for="type">النوع</label>
+            <select id="type" name="type" required>
+              <option value="">اختر</option>
+              <option value="مورّد/تاجر جملة">مورّد/تاجر جملة</option>
+              <option value="تاجر تجزئة">تاجر تجزئة</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="category">الصنف/المجال</label>
+            <input id="category" name="category" placeholder="مثال: علب حفظ/أدوات تقديم">
+          </div>
+          <div class="field">
+            <label for="message">الرسالة</label>
+            <textarea id="message" name="message" rows="4" required placeholder="أرسل بياناتك/طلبك..."></textarea>
+          </div>
+          <button class="btn btn-blue" type="submit">جهّز الرسالة</button>
           <p id="form-status" class="form-status" role="status" aria-live="polite"></p>
         </form>
       </div>
     </section>
 
     <section class="section" id="faq">
-      <div class="container faq-wrap">
+      <div class="wrap faq-wrap">
         <div class="section-head">
-          <span class="eyebrow">أسئلة</span>
-          <h2>قبل أن تبدأ</h2>
+          <p class="kicker">أسئلة</p>
+          <h2>قبل أن تبدأ.</h2>
           <p>إجابات مختصرة. التفاصيل/الشروط تحددها كل صفقة مع الطرف/المورد.</p>
         </div>
+
         <div class="faq">
           <details>
             <summary>هل تفرض المنصة رسوم؟</summary>
-            <p>لا رسوم انضمام في البداية. لاحقاً قد تكون عمولة/اشتراك بحسب الاتفاق ونموذج العمل. لا يوجد دفع/تحقيق في هذه النسخة.</p>
+            <p>لا رسوم انضمام في البداية. لاحقاً قد تكون عمولة/اشتراك بحسب الاتفاق ونموذج العمل. لا يوجد دفع/تحصيل في هذه النسخة.</p>
           </details>
           <details>
             <summary>من يشحن؟</summary>
@@ -298,34 +274,29 @@
       </div>
     </section>
 
-    <section class="section">
-      <div class="container">
-        <div class="cta-band">
-          <div>
-            <h2>جاهز تبدأ؟</h2>
-            <p>5–8 مورّدين/تجار جملة + 5–10 أصناف لكل واحد. نختبر الطلب/الشحن قبل بناء أي منصة معقدة.</p>
-          </div>
-          <div class="cta-actions">
-            <a class="btn btn-gold" href="#request">أرسل كتالوجك/طلبك</a>
-            <a class="btn btn-light" href="#who">لمن المنصة</a>
-          </div>
+    <section class="section cta-section">
+      <div class="wrap">
+        <div class="cta">
+          <p class="kicker">جاهز؟</p>
+          <h2>ابدأ بضاعة صغيرة.</h2>
+          <p>5–8 مورّدين/تجار جملة + 5–10 أصناف لكل واحد. نختبر الطلب/الشحن قبل بناء أي منصة معقدة.</p>
+          <a class="btn btn-blue" href="#request">أرسل كتالوجك/طلبك</a>
         </div>
       </div>
     </section>
   </main>
 
   <footer>
-    <div class="container footer-grid">
+    <div class="wrap footer-grid">
       <div class="footer-brand">
-        <div class="brand">
-          <span class="brand-mark">بج</span>
-          <span>بيت الجملة<small>Bait El Gomla</small></span>
-        </div>
+        <a class="brand" href="#top" style="color:#fff">
+          بيت الجملة <span style="color:rgba(255,255,255,.55)">Bait El Gomla</span>
+        </a>
         <p>منصة محلية/تصميم تجريبي لأدوات التقديم/المطبخ. النموذج يوضح الفكرة/الهيكل قبل الإنتاج.</p>
       </div>
       <div>
         <h4>استكشف</h4>
-        <p><a href="#who">لمن</a><br><a href="#how">كيف نعمل</a><br><a href="#products">الأصناف</a><br><a href="#request">ابدأ</a></p>
+        <p><a href="#who">لمن</a><br><a href="#how">كيف نعمل</a><br><a href="#categories">الصنوف</a><br><a href="#products">الأصناف</a><br><a href="#request">ابدأ</a></p>
       </div>
       <div>
         <h4>تواصل</h4>
