@@ -1,4 +1,4 @@
-# DESIGN.md — بيت الجملة (Apple-inspired, Arabic-adapted)
+# DESIGN.md — جملة البيت (Apple-inspired, Arabic-adapted)
 
 **الغرض:** نظام تصميم ثابت للصفحة/الموقع. نلتقط فلسفة Apple (مساحة، طباعة، لون محايد، لمسة تفاعلية واحدة) ولا ننسخ واجهتها أو خطها proprietary.
 
